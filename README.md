@@ -21,19 +21,6 @@ package com.re.it212_vuduchuyhoang_hackathon.checkout; public class KeyboardModd
 * Nếu sử dụng Spring Boot, có thể tận dụng Dependency Injection để tự động quản lý các Strategy.
 * Thiết kế phải dễ mở rộng khi số lượng dịch vụ mod tăng trong tương lai.
 
-**Định dạng đầu ra:**
-
-1. Phân tích vấn đề của đoạn mã hiện tại.
-2. Giải thích lý do lựa chọn Strategy Pattern.
-3. Minh họa sơ đồ lớp (Class Diagram) bằng PlantUML hoặc ASCII (nếu cần).
-4. Cung cấp đầy đủ mã nguồn của:
-
-  * Interface Strategy.
-  * Các lớp Strategy cụ thể.
-  * Factory hoặc Strategy Registry.
-  * KeyboardModdingService sau khi refactor.
-5. Giải thích cách thêm một dịch vụ mod mới mà không phải chỉnh sửa `KeyboardModdingService`.
-6. Kết luận, chứng minh rằng thiết kế mới đã tuân thủ nguyên lý **Open/Closed Principle** và có khả năng mở rộng, bảo trì tốt hơn so với thiết kế ban đầu.
 
 
 Prompt phần 2 :
@@ -63,16 +50,6 @@ Tuy nhiên, khi `generateInvoicePdf()` phát sinh `IOException`, hệ thống b�
 * Giải pháp phải đảm bảo tính **Atomicity (ACID)** của giao dịch.
 * Phân tích theo góc nhìn của một Software Architect, không chỉ đưa ra đáp án mà phải giải thích nguyên nhân và cơ chế hoạt động bên trong Spring.
 
-**Định dạng đầu ra:**
-
-1. Phân tích nguyên nhân của lỗi.
-2. Giải thích Default Rollback Policy của Spring.
-3. So sánh Checked Exception và Unchecked Exception trong Java.
-4. Giải thích lý do Spring Boot có cơ chế rollback mặc định như hiện nay.
-5. Mã nguồn trước và sau khi chỉnh sửa.
-6. Giải thích ý nghĩa của `@Transactional(rollbackFor = IOException.class)` hoặc `@Transactional(rollbackFor = Exception.class)`.
-7. Minh họa luồng Transaction trước và sau khi sửa bằng sơ đồ hoặc mô tả từng bước.
-8. Kết luận, chứng minh rằng sau khi áp dụng giải pháp, hệ thống đảm bảo tính toàn vẹn dữ liệu và tuân thủ nguyên tắc ACID của giao dịch.
 
 Prompt phần 3:
 Giờ một Startup vửa tìm đến công ty bạn để xây dựng"KeebMaster Platform"- Nền tảng thương mại điện tử và cộng đồng chuyên dụng cho dân chơi phím cơ.Nền tảng này cần là một ứng dụng web nguyên khối(Monolithic Java Web).Khách hàng đưa ra các nghiệp vụ cốt lõi sau: 1. Quản lý Người dùng: Hệ thống có 3 role chính như khách hàng(Builder), Thợ mod(Modder),và Quản trị viên admin 2. Quản lý linh kiện: Quản lý chi tiết các dòng switch (VD:MMD Holy PandaV3... , key cap Chất liệu PBT,ABS và kít bàn phím.Lưu ý Không dùng mảng để lưu trữ danh sách tính năng tương thích như(Kit này hỗ trợ Switch 3 pin và 5-pin,layout 65% hay 75%).Bắt buộc phải thiết kế chuẩn hóa quan hệ (1-N hoặc N-N) trong database 3. Thống kê doanh thu: Admin cần xem báo cáo doanh thu bán linh kiện, được nhóm theo từng loại Switch.Quá trình lấy dữ liệu và tính toán tổng tiền trên tầng Service bắt buộc phải sử dụng Data Stream Processing để gom nhóm và tính toán,tuyệt đối không dùng mảng cơ bản và các vong lặp cũ như for/while 4. Giao tiếp dịch vụ vận chuyển:Hệ thống cần tích hợp gọi API nội thành một đối tác Logistic để tra cứu phí ship hỏa tốc bằng xe máy dựa trên khoảng cách. Với vai trò Chuyên viên phân tích hay đề xuất cho tôi một bộ Tech Stack phù hợp cho các yêu cầu của khách nêu trên và đưa lí do thuyết phục cho khách hàng
@@ -114,10 +91,6 @@ Tóm lại, với yêu cầu hiện tại của khách hàng là xây dựng m�
 * Ưu tiên mô hình dữ liệu phù hợp để triển khai bằng **Spring Data JPA/Hibernate**.
 * Thiết kế hướng đến khả năng mở rộng và dễ bảo trì trong tương lai.
 
-**Định dạng đầu ra:**
-
-* Trình bày dưới dạng bảng gồm các cột: **Tên Entity | Vai trò | Thuộc tính chính | Quan hệ với Entity khác**.
-* Sau bảng, giải thích riêng phần thiết kế chuẩn hóa cho **"Tính năng tương thích"**, nêu rõ vì sao phải sử dụng các bảng trung gian thay vì mảng và lợi ích của cách thiết kế này.
 
 1. User
 
@@ -339,7 +312,6 @@ Order 1-N OrderDetail.
 **Định dạng đầu ra:**
 
 * Chỉ trả về **mã nguồn PlantUML**.
-* Không giải thích lý thuyết.
 * Mã phải đầy đủ từ `@startuml` đến `@enduml`.
 * Sử dụng `entity` để mô tả các bảng và các ký hiệu quan hệ chuẩn của ERD.
 * Mã nguồn phải rõ ràng, có chú thích (comment) phân chia các nhóm Entity nếu cần.
